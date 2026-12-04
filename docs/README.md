@@ -11,6 +11,8 @@ by `.github/workflows/docs-publish.yml`.
 | `src/` | the chapters — Parts I–IV, plus `SUMMARY.md` (the table of contents) |
 | `book.toml` | mdbook config: `rust` theme, search, fold nav, mermaid + linkcheck backends |
 | `mermaid.min.js`, `mermaid-init.js` | committed by `mdbook-mermaid install`; required by the build |
+| `kaas-rs-nav.js`, `kaas-rs-nav.css` | the kaas-rs bar: the kaas logo linking home to kaas.rs, and links to the other kaas-rs sites, pinned to the top of the sidebar. A copy — see [The kaas-rs bar](#the-kaas-rs-bar) |
+| `theme/favicon.svg` | the kaas logo, replacing mdBook's favicon; the bar shows it too |
 | `book/` | build output, gitignored |
 
 ## Building
@@ -31,6 +33,18 @@ keep `ci.yml` and `docs-publish.yml` in lockstep.
 Enabling the linkcheck renderer turns off mdbook's html default, which is why
 the site lands in `book/html/` rather than `book/` — the publish workflow
 uploads that path.
+
+## The kaas-rs bar
+
+`kaas-rs-nav.js` and `kaas-rs-nav.css` pin a block to the top of the
+sidebar — the kaas logo linking home to <https://kaas.rs/>, then the broker
+book, this book, the project directory and the GitHub org — and put the logo
+among the menu bar's buttons. kaas.rs and the broker book carry the same
+links, so the three sites read as one. Both files are copies: the canonical
+ones live in `mdbook/` in
+[kaas-rs/kaas-landing-page](https://github.com/kaas-rs/kaas-landing-page), so
+edit them there and copy them into this book and the broker's. They link only
+to site roots and `kaas.rs/#projects`, never deep pages.
 
 ## The drift gates
 
